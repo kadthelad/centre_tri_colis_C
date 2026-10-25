@@ -2,8 +2,21 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <stddef.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+
+typedef struct {
+    int id;
+    char dest;
+    float poids;
+} Colis;
+
+typedef struct {
+    char zone;
+    size_t nbColis;
+    float poidsTotal;
+} Zone;
 
 static void sonner(int fd);
 static void attendre(int fd);
