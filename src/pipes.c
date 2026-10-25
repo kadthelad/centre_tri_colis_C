@@ -5,7 +5,6 @@
 #define CHAR_MIN "abcdefghijklmnopqrstuvwxyz"
 
 size_t len_tab = strlen(CHAR_MAJ) + strlen(CHAR_MIN);
-char tab[len_tab];
 
 /* Sonne l'autre fils : écrit 1 octet dans son tube de signalisation */
 static void sonner(int fd) {
@@ -36,7 +35,7 @@ static void ecrire_paire(int fd, const char *p) {
 static void fils_1(int fd_data, int fd_sonner_2, int fd_attendre_2) {
 
   char *seq = CHAR_MAJ;
-  size_t len = srtlen(seq);
+  size_t len = strlen(seq);
 
   for (size_t i = 0; i < len; i += 2) {
     ecrire_paire(fd_data, seq + i); /* 1. j'écris AB                   */
