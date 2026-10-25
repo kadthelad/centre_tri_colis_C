@@ -5,6 +5,9 @@
 #include <stddef.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <errno.h>
 
 typedef struct {
     int id;
