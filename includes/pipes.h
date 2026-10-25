@@ -5,6 +5,21 @@
 #include <stddef.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <errno.h>
+
+typedef struct {
+    int id;
+    char dest;
+    float poids;
+} Colis;
+
+typedef struct {
+    char zone;
+    size_t nbColis;
+    float poidsTotal;
+} Zone;
 
 typedef struct {
     int id;
