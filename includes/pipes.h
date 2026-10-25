@@ -8,18 +8,7 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <errno.h>
-
-typedef struct {
-    int id;
-    char dest;
-    float poids;
-} Colis;
-
-typedef struct {
-    char zone;
-    size_t nbColis;
-    float poidsTotal;
-} Zone;
+#include <signal.h>
 
 typedef struct {
     int id;

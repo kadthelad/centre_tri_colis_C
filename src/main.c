@@ -9,7 +9,10 @@ int main(void) {
     char commande[64];
 
     printf("Ecrivez votre commande (COLIS, ETAT ou QUIT) : ");
-    scanf("%63s", commande);
+    if (scanf("%63s", commande) != 1) {
+        fprintf(stderr, "Erreur de saisie\n");
+        return EXIT_FAILURE;
+    }
 
     int fd = open("../test", O_WRONLY);
     if (fd == -1) {
@@ -17,8 +20,19 @@ int main(void) {
         return EXIT_FAILURE;
     }
 
-    write(fd, commande, strlen(commande) + 1);
+    ssize_t n = write(fd, commande, strlen(commande) + 1);
+    if (n == -1) {
+        perror("Erreur write");
+        close(fd);
+        return EXIT_FAILURE;
+    }
+
     close(fd);
+
+    if (strcmp(commande, "QUIT") == 0) {
+        printf("Arrêt de main.\n");
+        return EXIT_SUCCESS;
+    }
 
     return EXIT_SUCCESS;
 }

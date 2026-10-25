@@ -18,7 +18,14 @@ int main(void) {
 
     if (n > 0) {
         buf[n] = '\0';
-        printf("%s\n", buf);
+
+        if (strcmp(buf, "QUIT") == 0) {
+            printf("Arrêt demandé par main.\n");
+            close(fd);
+            return EXIT_SUCCESS;
+        }
+
+        printf("Commande reçue : %s\n", buf);
     }
 
     close(fd);
