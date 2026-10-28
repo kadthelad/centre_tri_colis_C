@@ -1,1 +1,16 @@
-//ayu
+CC = gcc
+CFLAGS = -Wall -Wextra -Werror -Wno-unused-parameter
+INCLUDES = ../includes/pipes.h
+
+all: main tri
+
+main: main.c $(INCLUDES)
+	$(CC) $(CFLAGS) main.c -o main
+
+tri: tri.c $(INCLUDES)
+	$(CC) $(CFLAGS) tri.c -o tri
+
+clean:
+	rm -f main tri
+
+.PHONY: all clean
